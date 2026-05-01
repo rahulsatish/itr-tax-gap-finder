@@ -1,0 +1,57 @@
+
+> itrtaxgapfinder@0.1.0 build
+> next build
+
+▲ Next.js 16.2.4 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 2 errors:
+./src/app/globals.css
+Error evaluating Node.js code
+Error: It looks like you're trying to use `tailwindcss` directly as a PostCSS plugin. The PostCSS plugin has moved to a separate package, so to continue using Tailwind CSS with PostCSS you'll need to install `@tailwindcss/postcss` and update your PostCSS configuration.
+    [at ft (C:\repos\itrTaxGapFinder\node_modules\tailwindcss\dist\lib.js:38:1643)]
+    at pluginFactory (turbopack:///[turbopack-node]/transforms/postcss.ts:56:14) [C:\repos\itrTaxGapFinder\.next\build\chunks\[root-of-the-server]__0iv9ksq._.js:165:20]
+    [at <anonymous>]
+    at map (turbopack:///[turbopack-node]/transforms/postcss.ts:43:33) [C:\repos\itrTaxGapFinder\.next\build\chunks\[root-of-the-server]__0iv9ksq._.js:155:35]
+    at init (turbopack:///[turbopack-node]/child_process/evaluate.ts:74:20) [C:\repos\itrTaxGapFinder\.next\build\chunks\[root-of-the-server]__0rua-~2._.js:429:26]
+
+Import trace:
+  Client Component Browser:
+    ./src/app/globals.css [Client Component Browser]
+    ./src/app/layout.tsx [Server Component]
+
+
+./src/components/results/ResultsDashboard.tsx:4:1
+Module not found: Can't resolve './SummaryCard'
+  [90m2 |[0m
+  [90m3 |[0m [36mimport[0m { [33mAnalysisResult[0m } [36mfrom[0m [32m"@/lib/types"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSummaryCard[0m } [36mfrom[0m [32m"./SummaryCard"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m { [33mTaxRegimeComparison[0m } [36mfrom[0m [32m"./TaxRegimeComparison"[0m;
+  [90m6 |[0m [36mimport[0m { [33mSavingsOpportunities[0m } [36mfrom[0m [32m"./SavingsOpportunities"[0m;
+  [90m7 |[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/components/results/ResultsDashboard.tsx [Client Component Browser]
+    ./src/app/results/page.tsx [Client Component Browser]
+    ./src/app/results/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/results/ResultsDashboard.tsx [Client Component SSR]
+    ./src/app/results/page.tsx [Client Component SSR]
+    ./src/app/results/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at pluginFactory (turbopack:///[turbopack-node]/transforms/postcss.ts:56:14) [C:\repos\itrTaxGapFinder\.next\build\chunks\[root-of-the-server]__0iv9ksq._.js:165:20])
+    at map (turbopack:///[turbopack-node]/transforms/postcss.ts:43:33) [C:\repos\itrTaxGapFinder\.next\build\chunks\[root-of-the-server]__0iv9ksq._.js:155:35])
+    at init (turbopack:///[turbopack-node]/child_process/evaluate.ts:74:20) [C:\repos\itrTaxGapFinder\.next\build\chunks\[root-of-the-server]__0rua-~2._.js:429:26])
+    at <unknown> (./src/components/results/ResultsDashboard.tsx:4:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
